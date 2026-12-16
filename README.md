@@ -1,8 +1,8 @@
-# bellman-dp-gridworld
+# Bellman updates and dynamic programming in a gridworld
 
-The Bellman equations and the four classic dynamic-programming algorithms of
-reinforcement learning, implemented from scratch on a small stochastic
-gridworld. CPU-only, numpy-only, runs in a second.
+Compare policy evaluation, policy improvement, policy iteration and
+value iteration on the same stochastic gridworld. The implementation
+uses NumPy and runs on the CPU.
 
 ## What it does
 
@@ -18,16 +18,27 @@ probability, and a per-step cost), the demo:
 4. **Value iteration** — applies the Bellman *optimality* equation directly,
    then extracts the greedy policy.
 
-It prints the value function as a grid, the policy as arrows, the sweep
-counts for each method, and verifies that policy iteration and value
-iteration converge to the same `V*` and the same optimal policy — because
-both are fixed-point solvers for the same equation.
+The script prints value grids, policy arrows and sweep counts. It
+compares the two solvers' optimal values and greedy policies for this
+grid. Multiple actions can tie for the best value, so matching optimal
+values alone need not imply identical policies.
+
+For each state and action, the code weights rewards and discounted
+continuation values by transition probability.
+
+```math
+Q_V(s,a)=\sum_{s',r}P(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr]
+```
+
+Terminal states contribute zero continuation value. Policy evaluation
+averages action values under the chosen policy. Value iteration takes
+the largest action value.
 
 The dynamics are deliberately stochastic (the agent slips sideways 20% of
 the time), so the optimal policy visibly routes *around* the pit instead of
 hugging it.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility |
 | --- | --- |
@@ -37,17 +48,7 @@ hugging it.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    G[gridworld.py<br/>transition model P] --> E[policy_evaluation<br/>Bellman expectation]
-    G --> V[value_iteration<br/>Bellman optimality]
-    E --> I[policy_improvement<br/>greedy over Q]
-    I -->|loop until stable| E
-    E --> PI[policy_iteration result]
-    I --> PI
-    V --> OUT[main.py<br/>grids, arrows, agreement check]
-    PI --> OUT
-```
+![Bellman updates and dynamic programming in a gridworld workflow from gridworld.py to main.py](docs/architecture.svg)
 
 ## Run it
 
