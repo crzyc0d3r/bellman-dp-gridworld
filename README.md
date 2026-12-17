@@ -11,7 +11,7 @@ probability, and a per-step cost), the demo:
 
 1. **Iterative policy evaluation** — applies the Bellman *expectation*
    equation as an update rule to compute `V` for the uniform-random policy.
-2. **Policy improvement** — acts greedily with respect to `Q(s, a)` derived
+2. **Policy improvement** — acts greedily with respect to $`Q(s,a)`$ derived
    from any value estimate.
 3. **Policy iteration** — alternates full evaluation and greedy improvement
    until the policy stops changing.
@@ -42,7 +42,7 @@ hugging it.
 
 | File | Responsibility |
 | --- | --- |
-| `gridworld.py` | Inline MDP: 4x4 grid, slip dynamics, full transition table `P(s', r \| s, a)`, ASCII renderers for values and policies |
+| `gridworld.py` | Inline MDP: 4x4 grid, slip dynamics, full transition table $`P(s',r\mid s,a)`$, ASCII renderers for values and policies |
 | `dp.py` | The algorithms: `q_from_v`, `policy_evaluation`, `policy_improvement`, `policy_iteration`, `value_iteration` |
 | `main.py` | Runs all four, prints grids/arrows/sweep counts, checks PI-vs-VI agreement |
 
